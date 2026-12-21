@@ -1,4 +1,5 @@
-# Projeção ICM Bambé (Lumina Worship) v83
+# Projeção ICM Bambé — Lumina Worship
+**Lumina Worship v85.6** — projection, worship, igreja, maranata, lumina
 
 Sistema de projeção para cultos: louvores, Bíblia offline (ARA, ARC, NVI, NTLH), telão, retorno de palco, controle remoto pelo celular, câmeras, PowerPoint e mesa de som.
 
