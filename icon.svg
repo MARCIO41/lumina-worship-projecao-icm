@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b365d"/>
+      <stop offset="100%" stop-color="#0f223d"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#d4af37" stroke-width="10" opacity="0.35"/>
+  <text x="256" y="235" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="112" font-weight="800" letter-spacing="4">ICM</text>
+  <text x="256" y="315" text-anchor="middle" fill="#e5c76b" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="600" letter-spacing="2">BAMBÉ</text>
+</svg>

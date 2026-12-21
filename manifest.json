@@ -1,0 +1,18 @@
+{
+  "name": "ICM Bambé — Louvores e Dons",
+  "short_name": "ICM Bambé",
+  "description": "Aplicativo para lista de louvores e registro de dons espirituais da Igreja Cristã Maranata - Bambé.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#a6191e",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./logo-icm.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

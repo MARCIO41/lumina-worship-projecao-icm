@@ -1,0 +1,2375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#a6191e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ICM Bambé" />
+  <title>ICM Bambé — Louvores e Dons</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./logo-icm.png" />
+  <link rel="apple-touch-icon" href="./logo-icm.png" />
+  <style>
+    :root {
+      --primary: #a6191e;
+      --primary-dark: #7a1014;
+      --accent: #c99a2e;
+      --accent-soft: #fdf6e3;
+      --bg: #f6f4f4;
+      --card: #ffffff;
+      --text: #1c2430;
+      --muted: #5c6878;
+      --border: #e6dfe0;
+      --danger: #c62828;
+      --danger-soft: #fdecea;
+      --success: #1b7f4b;
+      --success-soft: #e6f5ed;
+      --whatsapp: #1fa855;
+      --shadow: 0 2px 10px rgba(122, 16, 20, 0.08);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --primary: #b82127;
+      --primary-dark: #5e0c10;
+      --accent: #e0b651;
+      --accent-soft: #2e2817;
+      --bg: #121013;
+      --card: #1d191e;
+      --text: #f3eff2;
+      --muted: #a69ca3;
+      --border: #332a30;
+      --danger: #ef5350;
+      --danger-soft: #311a1d;
+      --success: #38b873;
+      --success-soft: #153024;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 62px;
+      line-height: 1.35;
+      font-size: 14px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      padding: 8px 10px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    .header-top {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.22);
+      background: #a6191e;
+    }
+
+    .brand-congregation {
+      display: none;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.68rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 5px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #fff;
+      width: 31px;
+      height: 31px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .icon-btn:active {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 8px 8px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 11px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .badge-count {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 154, 46, 0.35);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    input[type="text"],
+    input[type="search"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 68px;
+    }
+
+    /* Search Autocomplete */
+    .search-box-wrap {
+      position: relative;
+      margin-bottom: 6px;
+    }
+
+    .search-results {
+      position: absolute;
+      top: calc(100% + 3px);
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border: 1.5px solid var(--primary);
+      border-radius: 9px;
+      box-shadow: 0 6px 18px rgba(16, 36, 66, 0.18);
+      max-height: 230px;
+      overflow-y: auto;
+      z-index: 20;
+      display: none;
+    }
+
+    .search-results-header {
+      position: sticky;
+      top: 0;
+      background: var(--accent-soft);
+      color: var(--primary-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-bottom: 1px solid var(--border);
+      z-index: 1;
+    }
+
+    .search-results.open {
+      display: block;
+    }
+
+    .search-result-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.83rem;
+    }
+
+    .search-result-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-result-item:active,
+    .search-result-item:hover {
+      background: var(--bg);
+    }
+
+    .catalog-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hymn-form {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .hymn-form-bottom {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .hymn-form-bottom select {
+      flex: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.79rem;
+      border-radius: 8px;
+    }
+
+    .mic-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .mic-btn.recording {
+      background: var(--danger);
+      animation: pulse 1.2s infinite;
+    }
+
+    .mic-inline {
+      display: flex;
+      gap: 5px;
+    }
+
+    .mic-square {
+      flex-shrink: 0;
+      width: 34px;
+      padding: 0;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(198, 40, 40, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(198, 40, 40, 0); }
+    }
+
+    .voice-status {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--danger);
+      background: var(--danger-soft);
+      padding: 8px 12px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+    }
+
+    .voice-status.active {
+      display: flex;
+    }
+
+    .voice-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--danger);
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .hymn-num {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 3px 6px;
+      border-radius: 6px;
+      min-width: 42px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* Bloquinho de Louvores (modelo tradicional ICM) */
+    .bloquinho {
+      margin-top: 9px;
+      border: 1.5px solid #8a94a6;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--card);
+    }
+
+    body.dark .bloquinho {
+      border-color: #4a5568;
+    }
+
+    .bloquinho-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-bottom: 1.5px solid #8a94a6;
+      background: var(--card);
+    }
+
+    body.dark .bloquinho-top {
+      border-bottom-color: #4a5568;
+    }
+
+    .bloquinho-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .bloquinho-date {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .bloquinho-date span {
+      display: inline-block;
+      border-bottom: 1px solid var(--muted);
+      padding: 0 4px 1px;
+      margin-left: 3px;
+      min-width: 74px;
+      text-align: center;
+    }
+
+    .bloquinho-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .bloquinho-table thead th {
+      background: #b8bec8;
+      color: #232a35;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 6px;
+      border-bottom: 1.5px solid #8a94a6;
+      text-align: center;
+    }
+
+    body.dark .bloquinho-table thead th {
+      background: #2f282d;
+      color: #f0e6ea;
+      border-bottom-color: #4a5568;
+    }
+
+    .bloquinho-table th.col-num,
+    .bloquinho-table td.col-num {
+      width: 62px;
+      border-right: 1.5px solid #8a94a6;
+      text-align: center;
+    }
+
+    body.dark .bloquinho-table th.col-num,
+    body.dark .bloquinho-table td.col-num {
+      border-right-color: #4a5568;
+    }
+
+    .bloquinho-table tbody td {
+      height: 29px;
+      padding: 3px 7px;
+      border-bottom: 1px solid #b5bcc8;
+      font-size: 0.82rem;
+      vertical-align: middle;
+    }
+
+    body.dark .bloquinho-table tbody td {
+      border-bottom-color: #3a3137;
+    }
+
+    .bloquinho-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .bloquinho-row.sung td {
+      opacity: 0.55;
+      text-decoration: line-through;
+    }
+
+    .bloquinho-num-cell {
+      font-weight: 800;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .bloquinho-name-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .bloquinho-name-text {
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .hymn-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.7rem;
+    }
+
+    .mini-btn.del {
+      color: var(--danger);
+      border-color: transparent;
+      background: var(--danger-soft);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .chip.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .gift-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .gift-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .gift-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .gift-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .gift-time {
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .gift-text {
+      margin: 0;
+      font-size: 0.93rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding: 14px 8px;
+      border: 1.5px dashed var(--border);
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    /* Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 7px 8px;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+      z-index: 25;
+    }
+
+    .bottom-bar-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr auto;
+      gap: 6px;
+    }
+
+    /* Modals / Bottom Sheets */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 18, 32, 0.58);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      width: 100%;
+      max-width: 640px;
+      max-height: 82vh;
+      border-radius: 18px 18px 0 0;
+      padding: 18px 16px 24px;
+      overflow-y: auto;
+      box-shadow: 0 -6px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .share-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 5px;
+      padding: 11px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .share-option.share-primary {
+      background: var(--whatsapp);
+      color: #ffffff;
+      border-color: var(--whatsapp);
+    }
+
+    .share-icon {
+      font-size: 1.35rem;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px;
+      border-radius: 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .history-item.active-record {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .toast {
+      position: fixed;
+      top: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      background: #1c2430;
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 60;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .save-indicator {
+      font-size: 0.74rem;
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    @media print {
+      header, .bottom-bar, .no-print, .hymn-actions, .mini-btn {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        color: #000;
+        padding: 0;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-logo-wrap">
+          <img src="./logo-icm.png" alt="Igreja Cristã Maranata" class="brand-logo" />
+          <span class="brand-congregation">Bambé</span>
+        </div>
+        <div>
+          <h1>ICM Bambé</h1>
+          <p>Lista de Louvores &amp; Dons Espirituais</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnNewCulto" title="Novo culto" aria-label="Novo culto">＋</button>
+        <button class="icon-btn" id="btnHistory" title="Histórico de cultos" aria-label="Histórico">📚</button>
+        <button class="icon-btn" id="btnCatalog" title="Catálogo de louvores" aria-label="Catálogo de louvores">⚙️</button>
+        <button class="icon-btn" id="btnTheme" title="Alternar tema" aria-label="Tema">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Dados do Culto -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">📅 Dados do Culto</h2>
+        <span class="save-indicator" id="saveStatus">Salvo no aparelho</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label for="cultoDate">Data do Culto</label>
+          <input type="date" id="cultoDate" />
+        </div>
+        <div>
+          <label for="cultoType">Tipo de Culto</label>
+          <select id="cultoType">
+            <option value="Culto da Noite">Culto da Noite</option>
+            <option value="Escola Bíblica Dominical (EBD)">Escola Bíblica Dominical (EBD)</option>
+            <option value="Culto de Madrugada">Culto de Madrugada</option>
+            <option value="Culto de Senhoras">Culto de Senhoras</option>
+            <option value="Culto de Jovens">Culto de Jovens</option>
+            <option value="Culto de Crianças / CIA">Culto de Crianças / CIA</option>
+            <option value="Culto Especial / Vigília">Culto Especial / Vigília</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloco 1: Lista de Louvores -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">🎵 Lista de Louvores</h2>
+        <span class="badge-count" id="hymnCount">0 louvores</span>
+      </div>
+
+      <div class="no-print">
+        <div class="search-box-wrap">
+          <div class="hymn-form">
+            <div>
+              <label for="hymnNumber">Número</label>
+              <input type="text" id="hymnNumber" placeholder="Ex.: 225" inputmode="text" autocomplete="off" />
+            </div>
+            <div>
+              <label for="hymnTitle">Nome do Louvor</label>
+              <div class="mic-inline">
+                <input type="text" id="hymnTitle" placeholder="Digite ou fale o nome ou trecho" autocomplete="off" />
+                <button type="button" class="mic-btn mic-square" id="btnMicHymn" title="Ditar nome do louvor" aria-label="Ditar nome do louvor">🎤</button>
+              </div>
+            </div>
+          </div>
+          <div class="search-results" id="searchResults"></div>
+        </div>
+        <div class="hymn-form-bottom">
+          <button type="button" class="btn btn-primary" id="btnAddHymn" style="width: 100%;">Adicionar à lista</button>
+        </div>
+      </div>
+
+      <!-- Bloquinho visual igual ao modelo tradicional -->
+      <div class="bloquinho" id="bloquinhoPad">
+        <div class="bloquinho-top">
+          <span class="bloquinho-title">LOUVORES — ICM BAMBÉ</span>
+          <span class="bloquinho-date">Data:<span id="bloquinhoDateText">__/__/____</span></span>
+        </div>
+        <table class="bloquinho-table">
+          <thead>
+            <tr>
+              <th class="col-num">Nº</th>
+              <th>Nome do Hino</th>
+            </tr>
+          </thead>
+          <tbody id="hymnList"></tbody>
+        </table>
+      </div>
+
+      <div class="no-print" style="display:flex; gap:8px; margin-top:12px;">
+        <button type="button" class="btn btn-whatsapp" id="btnShareHymnsCard" style="flex:1;">📤 Compartilhar Lista de Louvores</button>
+        <button type="button" class="btn btn-outline" id="btnCopyHymns" title="Copiar só os louvores">📋</button>
+      </div>
+    </section>
+
+    <!-- Bloco 2: Dons Espirituais -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">🕊️ Dons Espirituais</h2>
+        <span class="badge-count" id="giftCount">0 registros</span>
+      </div>
+
+      <div class="no-print">
+        <label for="giftTypeSelect">Tipo de Dom Espiritual</label>
+        <select id="giftTypeSelect" style="margin-bottom: 10px;">
+          <option value="Visão">Visão</option>
+          <option value="Revelação">Revelação</option>
+          <option value="Sonho">Sonho</option>
+        </select>
+
+        <div class="voice-status" id="voiceStatus">
+          <span class="voice-dot"></span>
+          <span id="voiceStatusText">Ouvindo... pode falar normalmente.</span>
+        </div>
+
+        <label for="giftInput">Anotação do Dom Espiritual</label>
+        <textarea id="giftInput" placeholder="Toque em 'Ditar por voz' para falar ou digite aqui..."></textarea>
+
+        <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
+          <button type="button" class="mic-btn" id="btnMicGift" style="flex: 1;">
+            <span>🎤</span>
+            <span id="btnMicGiftLabel">Ditar por voz</span>
+          </button>
+          <button type="button" class="btn btn-accent" id="btnAddGift" style="flex: 1;">Salvar anotação</button>
+        </div>
+      </div>
+
+      <div class="gift-list" id="giftList"></div>
+      <div class="empty-state" id="giftEmpty">Nenhuma anotação de dom espiritual registrada neste culto.</div>
+
+      <div class="no-print" style="display:flex; gap:8px; margin-top:12px;">
+        <button type="button" class="btn btn-primary" id="btnShareGiftsCard" style="flex:1;">📤 Compartilhar Dons Espirituais</button>
+        <button type="button" class="btn btn-outline" id="btnCopyGifts" title="Copiar só os dons">📋</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Barra inferior com compartilhamento separado -->
+  <div class="bottom-bar no-print">
+    <div class="bottom-bar-inner" style="grid-template-columns: 1fr 1fr;">
+      <button type="button" class="btn btn-whatsapp" id="btnShareHymns">🎵 Compartilhar Louvores</button>
+      <button type="button" class="btn btn-primary" id="btnShareGifts">🕊️ Compartilhar Dons</button>
+    </div>
+  </div>
+
+  <!-- Modal Compartilhar (Prévia + Opções) -->
+  <div class="modal-backdrop" id="shareModal">
+    <div class="modal">
+      <div class="card-header">
+        <h2 class="card-title" id="shareModalTitle">📤 Compartilhar — ICM Bambé</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseShare">Fechar</button>
+      </div>
+      <div id="sharePreviewWrap" style="text-align:center; margin-bottom:10px;">
+        <img id="sharePreviewImg" alt="Prévia para compartilhar" style="max-width:100%; max-height:280px; border-radius:10px; border:1px solid var(--border); box-shadow:0 2px 8px rgba(0,0,0,0.1);" />
+      </div>
+      <div class="share-grid">
+        <button type="button" class="share-option share-primary" id="shareNativeImg">
+          <span class="share-icon">📤</span>
+          <span>Enviar Imagem (WhatsApp)</span>
+        </button>
+        <a class="share-option" id="shareWhatsApp" href="https://api.whatsapp.com/send" target="_blank" rel="noopener" style="text-decoration:none;">
+          <span class="share-icon">💬</span>
+          <span>WhatsApp (Texto)</span>
+        </a>
+        <button type="button" class="share-option" id="shareDownloadImg">
+          <span class="share-icon">🖼️</span>
+          <span>Baixar imagem</span>
+        </button>
+        <button type="button" class="share-option" id="shareCopy">
+          <span class="share-icon">📋</span>
+          <span>Copiar texto</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Catálogo de Louvores (Importar / Somar arquivos .txt, .csv, .json) -->
+  <div class="modal-backdrop" id="catalogModal">
+    <div class="modal">
+      <div class="card-header" style="margin-bottom: 10px;">
+        <h2 class="card-title">⚙️ Catálogo de Louvores</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseCatalog">Fechar</button>
+      </div>
+      <p id="catalogCountText" style="margin: 0 0 14px; font-size: 0.9rem; color: var(--muted);">
+        Catálogo atual: 3 louvores carregados.
+      </p>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button type="button" class="btn btn-primary" id="btnImportReplace">
+          📂 Escolher arquivo de louvores (substituir lista)
+        </button>
+        <button type="button" class="btn btn-accent" id="btnImportMerge">
+          ➕ Somar outro arquivo (ex.: Louvores de Crianças / Avulsos)
+        </button>
+        <input type="file" id="catalogFileInput" accept=".txt,.csv,.json" style="display: none;" />
+      </div>
+      <p style="margin: 12px 0 0; font-size: 0.78rem; color: var(--muted);">
+        Aceita arquivos <strong>.txt</strong>, <strong>.csv</strong> ou <strong>.json</strong> (ex.: <code>225 - Nome do Louvor</code>). Louvores sem número entram como <code>s/n</code> e tudo aparece na busca por número ou nome.
+      </p>
+    </div>
+  </div>
+
+  <!-- Modal Histórico -->
+  <div class="modal-backdrop" id="historyModal">
+    <div class="modal">
+      <div class="card-header" style="margin-bottom: 14px;">
+        <h2 class="card-title">📚 Histórico — ICM Bambé</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseHistory">Fechar</button>
+      </div>
+      <div id="historyList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./coletanea-2027-catalog.js"></script>
+  <script src="./cias-catalog.js"></script>
+  <script src="./avulsos-catalog.js"></script>
+  <script>
+    const STORAGE_KEY = 'icm_bambe_cultos_v1';
+    const CATALOG_KEY = 'icm_bambe_catalog_v4';
+    const THEME_KEY = 'icm_bambe_theme_v1';
+
+    // Catálogo padrão embutido: Coletânea 2027 + CIAs (1..230 CIAs) + Avulsos (s/n)
+    function getEmbeddedDefaultCatalog() {
+      const c2027 = Array.isArray(window.COLETANEA_2027_CATALOG) ? window.COLETANEA_2027_CATALOG : [];
+      const cias = Array.isArray(window.CIAS_CATALOG) ? window.CIAS_CATALOG : [];
+      const avulsos = Array.isArray(window.AVULSOS_CATALOG) ? window.AVULSOS_CATALOG : [];
+      return [...c2027, ...cias, ...avulsos];
+    }
+
+    let catalog = [];
+    let records = [];
+    let currentId = null;
+    let selectedGiftType = 'Visão';
+
+    // Speech Recognition
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let activeMicTarget = null;
+    let baseTextBeforeSpeech = '';
+
+    // DOM
+    const cultoDateEl = document.getElementById('cultoDate');
+    const cultoTypeEl = document.getElementById('cultoType');
+    const searchResultsEl = document.getElementById('searchResults');
+    const hymnNumberEl = document.getElementById('hymnNumber');
+    const hymnTitleEl = document.getElementById('hymnTitle');
+    const hymnListEl = document.getElementById('hymnList');
+    const bloquinhoDateTextEl = document.getElementById('bloquinhoDateText');
+    const hymnCountEl = document.getElementById('hymnCount');
+    const giftTypeSelectEl = document.getElementById('giftTypeSelect');
+    const giftInputEl = document.getElementById('giftInput');
+    const giftListEl = document.getElementById('giftList');
+    const giftEmptyEl = document.getElementById('giftEmpty');
+    const giftCountEl = document.getElementById('giftCount');
+    const voiceStatusEl = document.getElementById('voiceStatus');
+    const voiceStatusTextEl = document.getElementById('voiceStatusText');
+    const btnMicGift = document.getElementById('btnMicGift');
+    const btnMicGiftLabel = document.getElementById('btnMicGiftLabel');
+    const btnMicHymn = document.getElementById('btnMicHymn');
+    const historyModal = document.getElementById('historyModal');
+    const historyListEl = document.getElementById('historyList');
+    const catalogModal = document.getElementById('catalogModal');
+    const catalogCountTextEl = document.getElementById('catalogCountText');
+    const catalogFileInput = document.getElementById('catalogFileInput');
+    const shareModal = document.getElementById('shareModal');
+    const saveStatusEl = document.getElementById('saveStatus');
+    const toastEl = document.getElementById('toast');
+
+    function normalizeText(str) {
+      return String(str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    function todayISO() {
+      const now = new Date();
+      const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+      return local.toISOString().slice(0, 10);
+    }
+
+    function formatDateBR(iso) {
+      if (!iso) return 'Sem data';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function nowTimeBR() {
+      return new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2500);
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Catalog load/save/import
+    function normalizeCatalogItem(item) {
+      let num = String(item.number || '').trim();
+      let title = String(item.title || '').trim();
+      const lyrics = String(item.lyrics || '').trim();
+
+      // Normaliza "CIAs 55" -> "55 CIAs"
+      const ciasPrefix = num.match(/^cias?\s+(\d+)$/i);
+      if (ciasPrefix) {
+        num = `${ciasPrefix[1]} CIAs`;
+      }
+
+      // Normaliza item importado como number:"55", title:"NASCEU UM NOVO DIA (CIAs)" -> "55 CIAs"
+      const titleHasCias = /\s*\(cias?\)\s*$/i.test(title);
+      if (titleHasCias) {
+        title = title.replace(/\s*\(cias?\)\s*$/i, '').trim();
+        if (/^\d+$/.test(num)) {
+          num = `${parseInt(num, 10)} CIAs`;
+        }
+      }
+
+      // Normaliza avulsos sem número ("", "-", "0", "s.n.", "sn", "sem número", "avulso") -> "s/n"
+      const normNumCheck = normalizeText(num);
+      if (
+        !normNumCheck ||
+        normNumCheck === '-' ||
+        normNumCheck === '0' ||
+        /^s\.?\s*\/?\s*n\.?$/i.test(normNumCheck) ||
+        /^sem\s*num/i.test(normNumCheck) ||
+        /^avuls/i.test(normNumCheck)
+      ) {
+        num = 's/n';
+      }
+
+      return { number: num, title, lyrics };
+    }
+
+    function getCiasNumberKey(num) {
+      const m = String(num || '').trim().match(/^(\d+)\s+cias?$/i) || String(num || '').trim().match(/^cias?\s+(\d+)$/i);
+      return m ? `cias:${parseInt(m[1], 10)}` : null;
+    }
+
+    function mergeWithEmbeddedCias(list) {
+      const cias = Array.isArray(window.CIAS_CATALOG) ? window.CIAS_CATALOG : [];
+      const result = [];
+      const seenKeys = new Map(); // key -> index in result
+
+      function upsert(rawItem) {
+        const item = normalizeCatalogItem(rawItem);
+        if (!item.title) return;
+        const ciasKey = getCiasNumberKey(item.number);
+        const key = ciasKey || (normalizeNumber(item.number) + '|' + normalizeText(item.title));
+        if (seenKeys.has(key)) {
+          const idx = seenKeys.get(key);
+          // Mantém a letra mais completa se a existente estiver vazia
+          if (!result[idx].lyrics && item.lyrics) {
+            result[idx].lyrics = item.lyrics;
+          }
+          return;
+        }
+        seenKeys.set(key, result.length);
+        result.push(item);
+      }
+
+      list.forEach(upsert);
+      cias.forEach(upsert);
+      return result;
+    }
+
+    function loadCatalog() {
+      try {
+        const raw = localStorage.getItem(CATALOG_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        const base = Array.isArray(parsed) && parsed.length > 0 ? parsed : getEmbeddedDefaultCatalog();
+        catalog = mergeWithEmbeddedCias(base);
+      } catch {
+        catalog = mergeWithEmbeddedCias(getEmbeddedDefaultCatalog());
+      }
+      updateCatalogCountUI();
+    }
+
+    function updateCatalogCountUI() {
+      catalogCountTextEl.textContent = `Catálogo atual: ${catalog.length} ${catalog.length === 1 ? 'louvor carregado' : 'louvores carregados'}.`;
+    }
+
+    function parseCatalogText(content, filename) {
+      const imported = [];
+      const text = String(content || '').replace(/^\uFEFF/, '');
+      if (filename.toLowerCase().endsWith('.json')) {
+        const data = JSON.parse(text);
+        const arr = Array.isArray(data) ? data : (data.louvores || data.hymns || data.songs || []);
+        arr.forEach((item) => {
+          const rawNum = item.number ?? item.numero ?? item.num ?? '';
+          const title = String(item.title ?? item.nome ?? item.titulo ?? '').trim();
+          const lyrics = String(item.lyrics ?? item.letra ?? '').replace(/\s+/g, ' ').trim();
+          if (title) imported.push(normalizeCatalogItem({ number: rawNum, title, lyrics }));
+        });
+        return imported;
+      }
+
+      // 1) Formato oficial exportado pelo Lumina: blocos iniciados por "== LOUVOR ===" / "=== LOUVOR ==="
+      if (/^={2,}\s*LOUVOR\s*={2,}/im.test(text)) {
+        const blocks = text.split(/^={2,}\s*LOUVOR\s*={2,}\s*$/im);
+        blocks.forEach((block) => {
+          const b = block.trim();
+          if (!b) return;
+          const numMatch = b.match(/^N[úu]mero\s*:\s*(.*)$/im);
+          const titleMatch = b.match(/^T[íi]tulo\s*:\s*(.*)$/im);
+          const catMatch = b.match(/^Categoria\s*:\s*(.*)$/im);
+          let number = numMatch ? numMatch[1].trim() : '';
+          const title = titleMatch ? titleMatch[1].trim() : '';
+          const category = catMatch ? catMatch[1].trim() : '';
+          if (!title && !number) return;
+
+          // Se a categoria for Avulso, força "s/n"; se for CIAs, coloca número primeiro e depois "CIAs"
+          const isAvulso = /\bavuls[oa]s?\b/i.test(category);
+          const isCias = /\b(cias?|crian[çc]as?|intermedi[áa]rios?|adolescentes?)\b/i.test(category);
+          if (isAvulso) {
+            number = 's/n';
+          } else if (isCias && number) {
+            const mNum = number.match(/\d+/);
+            number = mNum ? `${parseInt(mNum[0], 10)} CIAs` : number;
+          }
+
+          // Extrai somente a letra limpa (remove Artista, Tom, Categoria, Vezes cantado, [Slide X], CORO, BIS)
+          const lyricLines = [];
+          const lines = b.split(/\r?\n/);
+          let inLyrics = false;
+          for (const rawLine of lines) {
+            const ln = rawLine.trim();
+            if (!ln) continue;
+            if (/^\[Slide\s*\d*\]$/i.test(ln)) {
+              inLyrics = true;
+              continue;
+            }
+            if (!inLyrics && /^(N[úu]mero|T[íi]tulo|Artista|Tom|Categoria|Vezes cantado)\s*:/i.test(ln)) {
+              continue;
+            }
+            inLyrics = true;
+            if (/^(\(?bis\)?|coro|refr[ãa]o|\d+x)$/i.test(ln)) {
+              continue;
+            }
+            lyricLines.push(ln.replace(/\(\s*bis\s*\)/gi, '').trim());
+          }
+          const uniqueLines = Array.from(new Set(lyricLines.filter(Boolean)));
+          const lyrics = uniqueLines.join(' ').replace(/\s+/g, ' ').trim();
+
+          imported.push(normalizeCatalogItem({
+            number: number || 's/n',
+            title: title || ('Louvor ' + number),
+            lyrics
+          }));
+        });
+        return imported;
+      }
+
+      // 2) Blocos genéricos separados por === ou ---
+      const hasSeparators = /\r?\n[=\-]{4,}\r?\n/.test(text);
+      if (hasSeparators) {
+        const blocks = text.split(/\r?\n[=\-]{4,}\r?\n/);
+        blocks.forEach((block) => {
+          const lines = block.trim().split(/\r?\n/);
+          const first = (lines[0] || '').trim();
+          if (!first) return;
+          const lyrics = lines.slice(1).join(' ').replace(/\s+/g, ' ').trim();
+          const stripped = first.replace(/^n[º°o]?\s*\.?\s*/i, '');
+          const m = stripped.match(/^([A-Za-z]{0,5}\s*\d+[A-Za-z]?)\s*[-–—.;,\t|:]\s*(.+)$/);
+          if (m) {
+            imported.push({ number: m[1].trim(), title: m[2].trim(), lyrics });
+          } else {
+            const mSpace = stripped.match(/^(\d+[A-Za-z]?)\s+(.+)$/);
+            if (mSpace) imported.push({ number: mSpace[1].trim(), title: mSpace[2].trim(), lyrics });
+            else imported.push({ number: String(imported.length + 1), title: first, lyrics });
+          }
+        });
+        return imported;
+      }
+
+      // 3) Lista simples (1 louvor por linha)
+      const rawLines = text.split(/\r?\n/);
+      rawLines.forEach((line) => {
+        const clean = line.trim();
+        if (!clean || /^[#=\-*_]{3,}$/.test(clean)) return;
+        if (/^(n[º°o]?|numero|número|number)\s*[;,\t|-]\s*(nome|titulo|título|louvor|hino|title)/i.test(clean)) return;
+        const stripped = clean.replace(/^n[º°o]?\s*\.?\s*/i, '');
+        const m = stripped.match(/^([A-Za-z]{0,5}\s*\d+[A-Za-z]?)\s*[-–—.;,\t|:]\s*(.+)$/);
+        if (m) {
+          imported.push({ number: m[1].trim(), title: m[2].trim(), lyrics: '' });
+        } else {
+          const mSpace = stripped.match(/^(\d+[A-Za-z]?)\s+(.+)$/);
+          if (mSpace) {
+            imported.push({ number: mSpace[1].trim(), title: mSpace[2].trim(), lyrics: '' });
+          } else {
+            const parts = clean.split(/[;\t]/);
+            if (parts.length >= 2 && parts[0].trim() && parts[1].trim()) {
+              imported.push({ number: parts[0].trim(), title: parts.slice(1).join(' ').trim(), lyrics: '' });
+            } else {
+              imported.push({ number: String(imported.length + 1), title: clean, lyrics: '' });
+            }
+          }
+        }
+      });
+      return imported;
+    }
+
+    function saveCatalogSafe() {
+      try {
+        localStorage.setItem(CATALOG_KEY, JSON.stringify(catalog));
+      } catch {
+        // Se exceder o limite do navegador com muitas letras longas, salva versão compacta sem letras
+        try {
+          const slim = catalog.map((c) => ({ number: c.number, title: c.title, lyrics: '' }));
+          localStorage.setItem(CATALOG_KEY, JSON.stringify(slim));
+          showToast('Lista salva (letras mantidas durante esta sessão).');
+        } catch {}
+      }
+    }
+
+    let importMode = 'replace'; // 'replace' | 'merge'
+
+    document.getElementById('btnCatalog').addEventListener('click', () => {
+      updateCatalogCountUI();
+      catalogModal.classList.add('open');
+    });
+    document.getElementById('btnCloseCatalog').addEventListener('click', () => catalogModal.classList.remove('open'));
+    catalogModal.addEventListener('click', (e) => {
+      if (e.target === catalogModal) catalogModal.classList.remove('open');
+    });
+
+    document.getElementById('btnImportReplace').addEventListener('click', () => {
+      importMode = 'replace';
+      catalogFileInput.click();
+    });
+    document.getElementById('btnImportMerge').addEventListener('click', () => {
+      importMode = 'merge';
+      catalogFileInput.click();
+    });
+
+    catalogFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = parseCatalogText(String(reader.result || ''), file.name);
+          if (parsed.length === 0) {
+            showToast('Nenhum louvor encontrado nesse arquivo.');
+            return;
+          }
+          if (importMode === 'merge') {
+            const existingKeys = new Set(catalog.map((c) => normalizeNumber(c.number) + '|' + normalizeText(c.title)));
+            let added = 0;
+            parsed.forEach((item) => {
+              const key = normalizeNumber(item.number) + '|' + normalizeText(item.title);
+              if (!existingKeys.has(key)) {
+                catalog.push(item);
+                existingKeys.add(key);
+                added++;
+              }
+            });
+            saveCatalogSafe();
+            updateCatalogCountUI();
+            catalogModal.classList.remove('open');
+            showToast(`${added} louvores somados! Total: ${catalog.length}.`);
+          } else {
+            catalog = mergeWithEmbeddedCias(parsed);
+            saveCatalogSafe();
+            updateCatalogCountUI();
+            catalogModal.classList.remove('open');
+            showToast(`${parsed.length} louvores carregados (+ CIAs embutidos). Total: ${catalog.length}!`);
+          }
+        } catch {
+          showToast('Erro ao ler o arquivo. Use .txt, .csv ou .json.');
+        }
+        catalogFileInput.value = '';
+      };
+      reader.readAsText(file, 'UTF-8');
+    });
+
+    // Auto-fill & Autocomplete directly on Número (exato) and Nome do Louvor (palavras-chave)
+    function normalizeNumber(num) {
+      const s = normalizeText(num).replace(/\s+/g, ' ');
+      return /^\d+$/.test(s) ? String(parseInt(s, 10)) : s;
+    }
+
+    function extractPureDigits(num) {
+      const m = String(num || '').match(/\d+/);
+      return m ? String(parseInt(m[0], 10)) : '';
+    }
+
+    let autoFilledFromNumber = false;
+
+    function showCatalogDropdown(matches) {
+      if (!matches.length) {
+        searchResultsEl.classList.remove('open');
+        searchResultsEl.innerHTML = '';
+        return;
+      }
+      const header = matches.length > 1
+        ? `<div class="search-results-header">${matches.length} louvores encontrados (role para ver todos)</div>`
+        : '';
+      searchResultsEl.innerHTML = header + matches.map((m) => `
+        <div class="search-result-item" data-num="${escapeHTML(m.number)}" data-title="${escapeHTML(m.title)}">
+          <span class="hymn-num">${escapeHTML(m.number)}</span>
+          <span style="font-weight:600; font-size:0.92rem; flex:1;">${escapeHTML(m.title)}</span>
+          <span style="font-size:0.78rem; color:var(--primary); font-weight:700; white-space:nowrap;">+ Adicionar à lista</span>
+        </div>
+      `).join('');
+      searchResultsEl.classList.add('open');
+    }
+
+    hymnNumberEl.addEventListener('input', () => {
+      const raw = hymnNumberEl.value.trim();
+      if (!raw) {
+        if (autoFilledFromNumber) {
+          hymnTitleEl.value = '';
+          autoFilledFromNumber = false;
+        }
+        showCatalogDropdown([]);
+        return;
+      }
+      const normNum = normalizeNumber(raw);
+      const isOnlyDigits = /^\d+$/.test(normNum);
+      const isCiasQuery = /^cias?$/i.test(normNum);
+      const isSnQuery = /^(s\/?n|avulsos?)$/i.test(normNum);
+
+      // Busca pelo número EXATO (ex.: 22 traz 22 e 22 CIAs), ou por "cias" / "s/n"
+      const exactMatches = catalog.filter((item) => {
+        const itemNorm = normalizeNumber(item.number);
+        if (itemNorm === normNum) return true;
+        if (isCiasQuery && (/^cias?\s+\d+$/i.test(itemNorm) || /^\d+\s+cias?$/i.test(itemNorm))) {
+          return true;
+        }
+        if (isSnQuery && (!itemNorm || /^s\/?n$/i.test(itemNorm) || /^avuls/i.test(itemNorm))) {
+          return true;
+        }
+        if (isOnlyDigits && (/^cias?\s+\d+$/i.test(itemNorm) || /^\d+\s+cias?$/i.test(itemNorm))) {
+          return extractPureDigits(itemNorm) === normNum;
+        }
+        return false;
+      });
+
+      if (exactMatches.length === 1) {
+        hymnTitleEl.value = exactMatches[0].title;
+        autoFilledFromNumber = true;
+        // Se o número digitado for diferente do rótulo completo (ex.: digitou "1" e achou "1 CIAs"), mostra no dropdown
+        if (normalizeNumber(exactMatches[0].number) !== normNum) {
+          showCatalogDropdown(exactMatches);
+        } else {
+          showCatalogDropdown([]);
+        }
+      } else if (exactMatches.length > 1) {
+        // Ex.: existe 22 (Coletânea) e 22 CIAs, ou digitou "cias" / "s/n"
+        hymnTitleEl.value = isCiasQuery || isSnQuery ? '' : exactMatches[0].title;
+        autoFilledFromNumber = !(isCiasQuery || isSnQuery);
+        showCatalogDropdown(exactMatches);
+      } else {
+        if (autoFilledFromNumber) {
+          hymnTitleEl.value = '';
+          autoFilledFromNumber = false;
+        }
+        showCatalogDropdown([]);
+      }
+    });
+
+    function searchCatalogByKeywords(rawQuery) {
+      const q = normalizeText(rawQuery).replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!q) {
+        showCatalogDropdown([]);
+        return;
+      }
+      const tokens = q.split(/\s+/).filter(Boolean);
+      const scored = [];
+
+      catalog.forEach((item) => {
+        const titleNorm = normalizeText(item.title).replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim();
+        const lyricsNorm = item.lyrics
+          ? normalizeText(item.lyrics).replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim()
+          : '';
+
+        let rank = 99;
+        if (titleNorm === q) {
+          rank = 1; // Nome exatamente igual (com ou sem número) vem SEMPRE em 1º
+        } else if (titleNorm.startsWith(q)) {
+          rank = 2; // Nome começa com o que foi digitado
+        } else if (titleNorm.includes(q)) {
+          rank = 3; // Nome contém a frase exata
+        } else if (tokens.every((tok) => titleNorm.includes(tok))) {
+          rank = 4; // Nome contém todas as palavras
+        } else if (lyricsNorm && lyricsNorm.includes(q)) {
+          rank = 5; // Letra contém a frase exata
+        } else if (lyricsNorm && tokens.every((tok) => (titleNorm + ' ' + lyricsNorm).includes(tok))) {
+          rank = 6; // Título + letra contêm todas as palavras
+        }
+
+        if (rank < 99) {
+          scored.push({ item, rank, lenDiff: Math.abs(titleNorm.length - q.length) });
+        }
+      });
+
+      // Ordena por relevância do nome (NÃO por ordem numérica)
+      scored.sort((a, b) => a.rank - b.rank || a.lenDiff - b.lenDiff || a.item.title.localeCompare(b.item.title, 'pt-BR'));
+      showCatalogDropdown(scored.map((s) => s.item));
+    }
+
+    hymnTitleEl.addEventListener('input', () => {
+      autoFilledFromNumber = false;
+      searchCatalogByKeywords(hymnTitleEl.value);
+    });
+
+    searchResultsEl.addEventListener('click', (e) => {
+      const row = e.target.closest('.search-result-item');
+      if (!row) return;
+      hymnNumberEl.value = row.dataset.num;
+      hymnTitleEl.value = row.dataset.title;
+      addHymn();
+      showToast(`Louvor ${row.dataset.num} adicionado à lista!`);
+    });
+
+    hymnNumberEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (hymnTitleEl.value.trim()) addHymn();
+        else hymnTitleEl.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-box-wrap')) {
+        searchResultsEl.classList.remove('open');
+      }
+    });
+
+    // Records
+    function createEmptyRecord() {
+      return {
+        id: 'culto_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        date: todayISO(),
+        type: 'Culto da Noite',
+        leader: '',
+        hymns: [],
+        gifts: [],
+        updatedAt: Date.now()
+      };
+    }
+
+    function getCurrentRecord() {
+      return records.find((r) => r.id === currentId);
+    }
+
+    function saveAll() {
+      const rec = getCurrentRecord();
+      if (rec) rec.updatedAt = Date.now();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      saveStatusEl.textContent = 'Salvo • ' + nowTimeBR();
+    }
+
+    function loadAll() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        records = raw ? JSON.parse(raw) : [];
+      } catch {
+        records = [];
+      }
+      if (!Array.isArray(records) || records.length === 0) {
+        const first = createEmptyRecord();
+        records = [first];
+        currentId = first.id;
+        saveAll();
+      } else {
+        records.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.updatedAt || 0) - (a.updatedAt || 0));
+        currentId = records[0].id;
+      }
+    }
+
+    function renderCurrent() {
+      const rec = getCurrentRecord();
+      if (!rec) return;
+
+      cultoDateEl.value = rec.date || todayISO();
+      cultoTypeEl.value = rec.type || 'Culto da Noite';
+      bloquinhoDateTextEl.textContent = formatDateBR(rec.date);
+
+      hymnCountEl.textContent = `${rec.hymns.length} ${rec.hymns.length === 1 ? 'louvor' : 'louvores'}`;
+      const minRows = Math.max(5, rec.hymns.length);
+      let rowsHtml = '';
+      for (let idx = 0; idx < minRows; idx++) {
+        const h = rec.hymns[idx];
+        if (h) {
+          rowsHtml += `
+            <tr class="bloquinho-row ${h.sung ? 'sung' : ''}">
+              <td class="col-num bloquinho-num-cell" onclick="toggleHymnSung(${idx})" title="Toque para marcar como cantado">${escapeHTML(h.number || '—')}</td>
+              <td>
+                <div class="bloquinho-name-wrap">
+                  <span class="bloquinho-name-text" onclick="toggleHymnSung(${idx})" title="Toque para marcar como cantado">${escapeHTML(h.title)}</span>
+                  <div class="hymn-actions no-print">
+                    <button type="button" class="mini-btn" onclick="moveHymn(${idx}, -1)" ${idx === 0 ? 'disabled style="opacity:0.3"' : ''}>↑</button>
+                    <button type="button" class="mini-btn" onclick="moveHymn(${idx}, 1)" ${idx === rec.hymns.length - 1 ? 'disabled style="opacity:0.3"' : ''}>↓</button>
+                    <button type="button" class="mini-btn del" onclick="deleteHymn(${idx})">✕</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          `;
+        } else {
+          rowsHtml += `
+            <tr>
+              <td class="col-num">&nbsp;</td>
+              <td>&nbsp;</td>
+            </tr>
+          `;
+        }
+      }
+      hymnListEl.innerHTML = rowsHtml;
+
+      giftCountEl.textContent = `${rec.gifts.length} ${rec.gifts.length === 1 ? 'registro' : 'registros'}`;
+      giftEmptyEl.style.display = rec.gifts.length ? 'none' : 'block';
+      giftListEl.innerHTML = rec.gifts.map((g, idx) => `
+        <div class="gift-card">
+          <div class="gift-card-top">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="gift-tag">${escapeHTML(g.type || 'Dom')}</span>
+              <span class="gift-time">${escapeHTML(g.time || '')}</span>
+            </div>
+            <div style="display:flex; gap:4px;" class="no-print">
+              <button type="button" class="mini-btn" onclick="editGift(${idx})" title="Editar">✎</button>
+              <button type="button" class="mini-btn del" onclick="deleteGift(${idx})" title="Excluir">✕</button>
+            </div>
+          </div>
+          <p class="gift-text">${escapeHTML(g.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    window.toggleHymnSung = (idx) => {
+      const rec = getCurrentRecord();
+      if (!rec || !rec.hymns[idx]) return;
+      rec.hymns[idx].sung = !rec.hymns[idx].sung;
+      saveAll();
+      renderCurrent();
+    };
+
+    window.moveHymn = (idx, dir) => {
+      const rec = getCurrentRecord();
+      const target = idx + dir;
+      if (!rec || target < 0 || target >= rec.hymns.length) return;
+      const [item] = rec.hymns.splice(idx, 1);
+      rec.hymns.splice(target, 0, item);
+      saveAll();
+      renderCurrent();
+    };
+
+    window.deleteHymn = (idx) => {
+      const rec = getCurrentRecord();
+      if (!rec) return;
+      rec.hymns.splice(idx, 1);
+      saveAll();
+      renderCurrent();
+    };
+
+    window.editGift = (idx) => {
+      const rec = getCurrentRecord();
+      if (!rec || !rec.gifts[idx]) return;
+      const g = rec.gifts[idx];
+      giftInputEl.value = g.text;
+      selectedGiftType = g.type || 'Visão';
+      giftTypeSelectEl.value = selectedGiftType;
+      rec.gifts.splice(idx, 1);
+      saveAll();
+      renderCurrent();
+      giftInputEl.focus();
+      showToast('Anotação carregada para edição.');
+    };
+
+    window.deleteGift = (idx) => {
+      const rec = getCurrentRecord();
+      if (!rec) return;
+      rec.gifts.splice(idx, 1);
+      saveAll();
+      renderCurrent();
+    };
+
+    cultoDateEl.addEventListener('change', () => {
+      getCurrentRecord().date = cultoDateEl.value;
+      bloquinhoDateTextEl.textContent = formatDateBR(cultoDateEl.value);
+      saveAll();
+    });
+    cultoTypeEl.addEventListener('change', () => {
+      getCurrentRecord().type = cultoTypeEl.value;
+      saveAll();
+    });
+
+    function addHymn() {
+      const number = hymnNumberEl.value.trim();
+      const title = hymnTitleEl.value.trim();
+      if (!number && !title) {
+        showToast('Digite o número ou o nome do louvor.');
+        hymnNumberEl.focus();
+        return;
+      }
+      const rec = getCurrentRecord();
+      rec.hymns.push({
+        number: number || 'S/N',
+        title: title || 'Louvor nº ' + number,
+        sung: false
+      });
+      hymnNumberEl.value = '';
+      hymnTitleEl.value = '';
+      autoFilledFromNumber = false;
+      showCatalogDropdown([]);
+      saveAll();
+      renderCurrent();
+      hymnNumberEl.focus();
+    }
+
+    document.getElementById('btnAddHymn').addEventListener('click', addHymn);
+    hymnTitleEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addHymn();
+      }
+    });
+
+    giftTypeSelectEl.addEventListener('change', () => {
+      selectedGiftType = giftTypeSelectEl.value;
+    });
+
+    document.getElementById('btnAddGift').addEventListener('click', () => {
+      stopVoice();
+      const text = giftInputEl.value.trim();
+      if (!text) {
+        showToast('Escreva ou dite o dom espiritual antes de salvar.');
+        giftInputEl.focus();
+        return;
+      }
+      const rec = getCurrentRecord();
+      rec.gifts.push({ type: selectedGiftType, text, time: nowTimeBR() });
+      giftInputEl.value = '';
+      saveAll();
+      renderCurrent();
+      showToast('Dom espiritual salvo!');
+    });
+
+    // Voice-to-Text (melhorado para Android Chrome / iOS Safari e feedback claro)
+    let voiceCommittedText = '';
+
+    function stopVoice() {
+      if (recognition) {
+        try { recognition.abort(); } catch {}
+        recognition = null;
+      }
+      activeMicTarget = null;
+      btnMicGift.classList.remove('recording');
+      btnMicHymn.classList.remove('recording');
+      btnMicGiftLabel.textContent = 'Ditar por voz';
+      voiceStatusEl.classList.remove('active');
+    }
+
+    function showVoiceNotice(msg) {
+      voiceStatusTextEl.textContent = msg;
+      voiceStatusEl.classList.add('active');
+      showToast(msg);
+      clearTimeout(showVoiceNotice._t);
+      showVoiceNotice._t = setTimeout(() => {
+        if (!activeMicTarget) voiceStatusEl.classList.remove('active');
+      }, 5000);
+    }
+
+    function startVoice(target) {
+      if (activeMicTarget === target) {
+        stopVoice();
+        return;
+      }
+
+      if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+        showVoiceNotice('O celular bloqueia o microfone em arquivo local. Use o microfone do teclado ou instale via link https:// (Netlify).');
+        return;
+      }
+
+      if (!SpeechRecognition) {
+        showVoiceNotice('Este navegador não tem ditado direto. No celular, abra no Chrome/Safari ou use o microfone do teclado.');
+        return;
+      }
+
+      stopVoice();
+      activeMicTarget = target;
+      const inputEl = target === 'gift' ? giftInputEl : hymnTitleEl;
+      baseTextBeforeSpeech = inputEl.value.trim();
+      voiceCommittedText = '';
+
+      recognition = new SpeechRecognition();
+      recognition.lang = 'pt-BR';
+      recognition.continuous = false;
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        if (target === 'gift') {
+          btnMicGift.classList.add('recording');
+          btnMicGiftLabel.textContent = 'Parar microfone';
+          voiceStatusTextEl.textContent = 'Ouvindo... pode falar agora.';
+          voiceStatusEl.classList.add('active');
+        } else {
+          btnMicHymn.classList.add('recording');
+          showToast('Ouvindo nome do louvor...');
+        }
+      };
+
+      recognition.onresult = (event) => {
+        let interim = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const t = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            voiceCommittedText += (voiceCommittedText ? ' ' : '') + t.trim();
+          } else {
+            interim += t;
+          }
+        }
+        const spoken = (voiceCommittedText + (interim ? ' ' + interim.trim() : '')).trim();
+        const sep = baseTextBeforeSpeech ? (target === 'gift' ? '\n' : ' ') : '';
+        inputEl.value = baseTextBeforeSpeech + (spoken ? sep + spoken : '');
+        if (target === 'hymn') {
+          autoFilledFromNumber = false;
+          searchCatalogByKeywords(inputEl.value);
+        }
+      };
+
+      recognition.onerror = (event) => {
+        const err = event.error;
+        stopVoice();
+        if (err === 'not-allowed' || err === 'service-not-allowed') {
+          showVoiceNotice('Permissão do microfone bloqueada. Libere o microfone nas configurações do navegador.');
+        } else if (err === 'network') {
+          showVoiceNotice('Ditado por voz indisponível neste navegador de prévia. No Chrome do celular funciona normalmente.');
+        } else if (err === 'no-speech') {
+          showVoiceNotice('Nenhuma fala detectada. Tente falar mais perto do microfone.');
+        } else if (err !== 'aborted') {
+          showVoiceNotice('Erro no microfone (' + err + '). No celular, use no Chrome ou Safari.');
+        }
+      };
+
+      recognition.onend = () => {
+        // No modo Dons Espirituais, continua ouvindo frases seguintes até clicar em Parar
+        if (activeMicTarget === 'gift' && recognition) {
+          try {
+            recognition.start();
+            return;
+          } catch {}
+        }
+        stopVoice();
+      };
+
+      try {
+        recognition.start();
+      } catch {
+        stopVoice();
+        showVoiceNotice('Não foi possível iniciar o microfone neste navegador.');
+      }
+    }
+
+    btnMicGift.addEventListener('click', () => startVoice('gift'));
+    btnMicHymn.addEventListener('click', () => startVoice('hymn'));
+
+    // Gera a imagem do Bloquinho de Louvores (igual ao modelo) para compartilhar no WhatsApp/Instagram
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const words = String(text || '').split(/\s+/);
+      const lines = [];
+      let line = '';
+      for (const word of words) {
+        const test = line ? line + ' ' + word : word;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines.length ? lines : [''];
+    }
+
+    // Gera imagem PNG separada: 'hymns' (só o Bloquinho de Louvores) ou 'gifts' (só os Dons Espirituais)
+    async function renderShareImageBlob(mode) {
+      const rec = getCurrentRecord();
+      const width = 900;
+      const padX = 36;
+      const boxW = width - padX * 2;
+      const headerH = 92;
+
+      if (mode === 'hymns') {
+        const rowCount = Math.max(9, rec.hymns.length);
+        const rowH = 54;
+        const padTopH = 62;
+        const colHeadH = 44;
+        const bloquinhoH = padTopH + colHeadH + rowCount * rowH;
+        const totalH = headerH + 24 + bloquinhoH + 34;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = totalH;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, width, totalH);
+
+        ctx.fillStyle = '#a6191e';
+        ctx.fillRect(0, 0, width, headerH);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText('ICM BAMBÉ', padX, 46);
+        ctx.fillStyle = '#ffebad';
+        ctx.font = '600 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(`Igreja Cristã Maranata — ${rec.type}`, padX, 74);
+
+        const bx = padX;
+        const by = headerH + 24;
+        const radius = 18;
+
+        ctx.save();
+        ctx.beginPath();
+        if (ctx.roundRect) {
+          ctx.roundRect(bx, by, boxW, bloquinhoH, radius);
+        } else {
+          ctx.rect(bx, by, boxW, bloquinhoH);
+        }
+        ctx.clip();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(bx, by, boxW, padTopH);
+        ctx.fillStyle = '#4a525e';
+        ctx.font = '800 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText('LOUVORES — ICM BAMBÉ', bx + 26, by + 41);
+
+        const dateStr = formatDateBR(rec.date);
+        ctx.font = '600 25px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillStyle = '#555e6b';
+        const dateLabel = 'Data: ';
+        const dateValW = ctx.measureText(dateStr).width + 24;
+        const dateLabelW = ctx.measureText(dateLabel).width;
+        const dateStartX = bx + boxW - 28 - dateValW - dateLabelW;
+        ctx.fillText(dateLabel, dateStartX, by + 42);
+        ctx.fillStyle = '#1c2430';
+        ctx.fillText(dateStr, dateStartX + dateLabelW + 10, by + 40);
+        ctx.strokeStyle = '#6c7582';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(dateStartX + dateLabelW, by + 47);
+        ctx.lineTo(bx + boxW - 28, by + 47);
+        ctx.stroke();
+
+        const colBarY = by + padTopH;
+        const numColW = 136;
+        ctx.fillStyle = '#b8bec8';
+        ctx.fillRect(bx, colBarY, boxW, colHeadH);
+
+        ctx.fillStyle = '#232a35';
+        ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Nº', bx + numColW / 2, colBarY + 30);
+        ctx.fillText('Nome do Hino', bx + numColW + (boxW - numColW) / 2, colBarY + 30);
+        ctx.textAlign = 'left';
+
+        const rowsStartY = colBarY + colHeadH;
+        for (let i = 0; i < rowCount; i++) {
+          const ry = rowsStartY + i * rowH;
+          const h = rec.hymns[i];
+          if (h) {
+            ctx.fillStyle = '#a6191e';
+            ctx.font = '800 25px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(String(h.number || '—'), bx + numColW / 2, ry + 36);
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#1c2430';
+            ctx.font = '600 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText(String(h.title || '').slice(0, 48), bx + numColW + 18, ry + 36);
+          }
+          if (i < rowCount - 1) {
+            ctx.strokeStyle = '#9aa3b2';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(bx, ry + rowH);
+            ctx.lineTo(bx + boxW, ry + rowH);
+            ctx.stroke();
+          }
+        }
+
+        ctx.strokeStyle = '#7e8796';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(bx, colBarY);
+        ctx.lineTo(bx + boxW, colBarY);
+        ctx.moveTo(bx, rowsStartY);
+        ctx.lineTo(bx + boxW, rowsStartY);
+        ctx.moveTo(bx + numColW, colBarY);
+        ctx.lineTo(bx + numColW, by + bloquinhoH);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.strokeStyle = '#7e8796';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        if (ctx.roundRect) {
+          ctx.roundRect(bx, by, boxW, bloquinhoH, radius);
+        } else {
+          ctx.rect(bx, by, boxW, bloquinhoH);
+        }
+        ctx.stroke();
+
+        return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      }
+
+      // Modo 'gifts': só Dons Espirituais
+      const tmpCanvas = document.createElement('canvas');
+      const tmpCtx = tmpCanvas.getContext('2d');
+      tmpCtx.font = '500 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      const wrappedGifts = [];
+      let giftsHeight = 84;
+      if (rec.gifts.length === 0) {
+        giftsHeight += 60;
+      } else {
+        rec.gifts.forEach((g) => {
+          const lines = wrapCanvasText(tmpCtx, g.text, boxW - 44);
+          wrappedGifts.push({ type: g.type, time: g.time, lines });
+          giftsHeight += 42 + lines.length * 32 + 22;
+        });
+      }
+
+      const totalH = headerH + 24 + giftsHeight + 34;
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = totalH;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, width, totalH);
+
+      ctx.fillStyle = '#a6191e';
+      ctx.fillRect(0, 0, width, headerH);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('ICM BAMBÉ — DONS ESPIRITUAIS', padX, 46);
+      ctx.fillStyle = '#ffebad';
+      ctx.font = '600 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(`Data: ${formatDateBR(rec.date)} — ${rec.type}`, padX, 74);
+
+      const bx = padX;
+      let gy = headerH + 24;
+      ctx.fillStyle = '#fdf6e3';
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(bx, gy, boxW, giftsHeight, 16);
+      } else {
+        ctx.rect(bx, gy, boxW, giftsHeight);
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#a6191e';
+      ctx.font = '800 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('DONS ESPIRITUAIS', bx + 24, gy + 44);
+      gy += 74;
+
+      if (wrappedGifts.length === 0) {
+        ctx.fillStyle = '#5c6878';
+        ctx.font = 'italic 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText('Nenhum dom registrado neste culto.', bx + 24, gy + 12);
+      } else {
+        wrappedGifts.forEach((g) => {
+          ctx.fillStyle = '#9e7515';
+          ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          ctx.fillText(`${g.type}${g.time ? ' • ' + g.time : ''}`, bx + 24, gy + 16);
+          gy += 38;
+          ctx.fillStyle = '#1c2430';
+          ctx.font = '500 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          g.lines.forEach((ln) => {
+            ctx.fillText(ln, bx + 24, gy + 8);
+            gy += 32;
+          });
+          gy += 22;
+        });
+      }
+
+      return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    }
+
+    function buildHymnsText() {
+      const rec = getCurrentRecord();
+      if (!rec) return '';
+      const lines = [
+        `*ICM BAMBÉ — LOUVORES*`,
+        `📅 *Data:* ${formatDateBR(rec.date)} (${rec.type})`,
+        ''
+      ];
+      if (rec.hymns.length === 0) {
+        lines.push('_Nenhum louvor registrado_');
+      } else {
+        rec.hymns.forEach((h) => lines.push(`*${h.number}* — ${h.title}`));
+      }
+      return lines.join('\n');
+    }
+
+    function buildGiftsText() {
+      const rec = getCurrentRecord();
+      if (!rec) return '';
+      const lines = [
+        `*ICM BAMBÉ — DONS ESPIRITUAIS*`,
+        `📅 *Data:* ${formatDateBR(rec.date)} (${rec.type})`,
+        ''
+      ];
+      if (rec.gifts.length === 0) {
+        lines.push('_Nenhum dom registrado_');
+      } else {
+        rec.gifts.forEach((g, i) => {
+          lines.push(`${i + 1}. *[${g.type}${g.time ? ' • ' + g.time : ''}]* ${g.text}`);
+        });
+      }
+      return lines.join('\n');
+    }
+
+    async function copyText(text, msg) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      showToast(msg);
+    }
+
+    let lastShareMode = 'hymns';
+    let lastGeneratedBlob = null;
+
+    function getWhatsAppUrl(text) {
+      return `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+    }
+
+    async function handleShare(mode) {
+      lastShareMode = mode;
+      const text = mode === 'hymns' ? buildHymnsText() : buildGiftsText();
+      const label = mode === 'hymns' ? 'Louvores' : 'Dons Espirituais';
+
+      let blob = null;
+      try {
+        blob = await renderShareImageBlob(mode);
+      } catch {
+        blob = null;
+      }
+      lastGeneratedBlob = blob;
+
+      // Atualiza link universal do WhatsApp (funciona no Android, iPhone e PC)
+      const waLink = document.getElementById('shareWhatsApp');
+      if (waLink) {
+        waLink.href = getWhatsAppUrl(text);
+      }
+
+      const previewWrap = document.getElementById('sharePreviewWrap');
+      const previewImg = document.getElementById('sharePreviewImg');
+      if (blob) {
+        previewImg.src = URL.createObjectURL(blob);
+        previewWrap.style.display = 'block';
+      } else {
+        previewWrap.style.display = 'none';
+      }
+
+      document.getElementById('shareModalTitle').textContent = `📤 Compartilhar ${label}`;
+      shareModal.classList.add('open');
+    }
+
+    document.getElementById('btnShareHymns').addEventListener('click', () => handleShare('hymns'));
+    document.getElementById('btnShareHymnsCard').addEventListener('click', () => handleShare('hymns'));
+    document.getElementById('btnShareGifts').addEventListener('click', () => handleShare('gifts'));
+    document.getElementById('btnShareGiftsCard').addEventListener('click', () => handleShare('gifts'));
+    document.getElementById('btnCopyHymns').addEventListener('click', () => copyText(buildHymnsText(), 'Lista de louvores copiada!'));
+    document.getElementById('btnCopyGifts').addEventListener('click', () => copyText(buildGiftsText(), 'Dons espirituais copiados!'));
+
+    document.getElementById('btnCloseShare').addEventListener('click', () => shareModal.classList.remove('open'));
+    shareModal.addEventListener('click', (e) => {
+      if (e.target === shareModal) shareModal.classList.remove('open');
+    });
+    function downloadLastImage() {
+      if (!lastGeneratedBlob) return false;
+      const rec = getCurrentRecord();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(lastGeneratedBlob);
+      a.download = `ICM-Bambe-${lastShareMode === 'hymns' ? 'Louvores' : 'Dons'}-${rec.date || 'culto'}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      return true;
+    }
+
+    document.getElementById('shareNativeImg').addEventListener('click', async () => {
+      const rec = getCurrentRecord();
+      const text = lastShareMode === 'hymns' ? buildHymnsText() : buildGiftsText();
+      const label = lastShareMode === 'hymns' ? 'Louvores' : 'Dons Espirituais';
+      const title = `ICM Bambé — ${label} (${formatDateBR(rec.date)})`;
+      const filename = `ICM-Bambe-${lastShareMode === 'hymns' ? 'Louvores' : 'Dons'}-${rec.date || 'culto'}.png`;
+
+      if (navigator.share && lastGeneratedBlob) {
+        try {
+          const file = new File([lastGeneratedBlob], filename, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ title, text, files: [file] });
+            shareModal.classList.remove('open');
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text });
+          shareModal.classList.remove('open');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      // Fallback (arquivo local / navegador sem Web Share de arquivos): baixa a imagem e avisa
+      if (downloadLastImage()) {
+        showToast('Imagem baixada! Anexe no WhatsApp (ou abra por link https:// para envio direto).');
+      } else {
+        showToast('Use "WhatsApp (Texto)" ou "Copiar texto".');
+      }
+      shareModal.classList.remove('open');
+    });
+
+    document.getElementById('shareDownloadImg').addEventListener('click', () => {
+      if (downloadLastImage()) showToast('Imagem salva!');
+    });
+    document.getElementById('shareWhatsApp').addEventListener('click', () => {
+      const text = lastShareMode === 'hymns' ? buildHymnsText() : buildGiftsText();
+      const waLink = document.getElementById('shareWhatsApp');
+      waLink.href = getWhatsAppUrl(text);
+      shareModal.classList.remove('open');
+    });
+    document.getElementById('shareCopy').addEventListener('click', () => {
+      shareModal.classList.remove('open');
+      const text = lastShareMode === 'hymns' ? buildHymnsText() : buildGiftsText();
+      copyText(text, 'Texto copiado!');
+    });
+
+    // New Culto & History
+    document.getElementById('btnNewCulto').addEventListener('click', () => {
+      stopVoice();
+      const fresh = createEmptyRecord();
+      records.unshift(fresh);
+      currentId = fresh.id;
+      saveAll();
+      renderCurrent();
+      showToast('Novo culto criado!');
+    });
+
+    function renderHistory() {
+      records.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.updatedAt || 0) - (a.updatedAt || 0));
+      historyListEl.innerHTML = records.map((r) => `
+        <div class="history-item ${r.id === currentId ? 'active-record' : ''}" onclick="openRecord('${r.id}')">
+          <div>
+            <div style="font-weight:700; font-size:0.94rem;">${formatDateBR(r.date)} — ${escapeHTML(r.type)}</div>
+            <div style="font-size:0.79rem; color:var(--muted); margin-top:2px;">
+              ${r.hymns.length} louvor(es) • ${r.gifts.length} dom(ns)
+            </div>
+          </div>
+          <button type="button" class="mini-btn del" onclick="event.stopPropagation(); deleteRecord('${r.id}')" title="Excluir culto">✕</button>
+        </div>
+      `).join('');
+    }
+
+    window.openRecord = (id) => {
+      stopVoice();
+      currentId = id;
+      renderCurrent();
+      historyModal.classList.remove('open');
+      showToast('Culto carregado.');
+    };
+
+    window.deleteRecord = (id) => {
+      if (records.length <= 1) {
+        if (!confirm('Limpar os dados deste culto?')) return;
+        const fresh = createEmptyRecord();
+        records = [fresh];
+        currentId = fresh.id;
+      } else {
+        if (!confirm('Excluir este registro do histórico?')) return;
+        records = records.filter((r) => r.id !== id);
+        if (currentId === id) currentId = records[0].id;
+      }
+      saveAll();
+      renderCurrent();
+      renderHistory();
+    };
+
+    document.getElementById('btnHistory').addEventListener('click', () => {
+      renderHistory();
+      historyModal.classList.add('open');
+    });
+    document.getElementById('btnCloseHistory').addEventListener('click', () => historyModal.classList.remove('open'));
+    historyModal.addEventListener('click', (e) => {
+      if (e.target === historyModal) historyModal.classList.remove('open');
+    });
+
+    // Theme
+    const btnTheme = document.getElementById('btnTheme');
+    function applyTheme(dark) {
+      document.body.classList.toggle('dark', dark);
+      btnTheme.textContent = dark ? '☀️' : '🌙';
+      localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+    }
+    btnTheme.addEventListener('click', () => applyTheme(!document.body.classList.contains('dark')));
+    if (localStorage.getItem(THEME_KEY) === 'dark') applyTheme(true);
+
+    // PWA SW: desativa cache em localhost para a prévia sempre atualizar na hora
+    if ('serviceWorker' in navigator) {
+      if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+        navigator.serviceWorker.getRegistrations().then((regs) => {
+          regs.forEach((r) => r.unregister());
+        });
+        if ('caches' in window) {
+          caches.keys().then((keys) => keys.forEach((k) => caches.delete(k)));
+        }
+      } else if (location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    }
+
+    loadCatalog();
+    loadAll();
+    renderCurrent();
+  </script>
+</body>
+</html>

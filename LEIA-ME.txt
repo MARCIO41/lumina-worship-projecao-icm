@@ -1,0 +1,98 @@
+PROJECAO ICM BAMBE v85.6 - COMO EXECUTAR
+
+1. Extraia este .zip numa pasta (ex.: C:\Projecao-ICM-Bambe-v85.6).
+   Nao rode direto de dentro do .zip.
+
+2. Clique duas vezes em Lumina-Worship.exe.
+   (ou em Iniciar-Lumina-App.vbs, que faz o mesmo)
+
+3. Se o Windows mostrar 'O Windows protegeu o computador',
+   clique em 'Mais informacoes' e depois em 'Executar assim mesmo'.
+
+Opcional: se tiver o Node.js instalado, Iniciar-com-Node.bat abre a
+versao de desenvolvimento em http://localhost:3000
+
+Se ja tem o app instalado, basta trocar o arquivo lumina_worship.html
+da pasta de instalacao pelo deste pacote (guarde uma copia do antigo).
+
+NOVO NA v85.6: CIAs MAIS RAPIDO E LETRAS ARRUMADAS
+
+- Cada louvor das CIAs agora abre sozinho, num arquivo pequeno so com os
+  slides dele (antes o PowerPoint abria os 1157 slides). Deve abrir em
+  poucos segundos.
+- Na primeira vez, o ajudante prepara os 246 louvores em segundo plano
+  (leva menos de 1 minuto). Depois disso fica pronto para sempre.
+- Arial Black: as letras agora ficam um pouco menores para caber no slide
+  sem passar por cima das figuras.
+- O PowerPoint fica ligado escondido, pronto para o proximo louvor.
+- IMPORTANTE: rode uma vez o PowerPoint-Por-Cima.exe DESTA pasta.
+
+NOVO NA v85.5: TIMER PERSONALIZADO
+
+Ferramentas ao Vivo > Timer > "Personalizar Timer":
+- Imagem de fundo: clique em "Escolher imagem do computador" e escolha
+  qualquer foto sua. Ela cobre o telao inteiro enquanto o cronometro aparece.
+  Da para escurecer a imagem para os numeros aparecerem melhor.
+- Fonte dos numeros e fonte da legenda (separadas).
+- "Outra fonte instalada no PC": digite o nome de qualquer fonte que voce
+  instalou no Windows (ex.: Bebas Neue) e ela vale para os dois.
+- Cor da legenda, tamanho da legenda, negrito e sombra nas letras.
+- Para tirar a caixa escura de tras dos numeros, ponha "Caixa" em 0%.
+Tudo fica salvo para o proximo culto.
+
+NOVO NA v85.4
+
+- Os louvores dos slides com animacao aparecem direto na lista de Letras,
+  com numero e nome e a marca roxa "(Slides CIAs com animacao)".
+  Um clique ja abre o slide no PowerPoint. O botao CIAs la em cima continua.
+- Setinhas: enquanto o louvor passa no PowerPoint, as setas do Lumina
+  (para frente e para tras) passam o slide e soltam cada animacao.
+  Aparece uma barrinha embaixo com  ◀  ▶  e  ■ Sair.
+  Se a seta nao responder, clique uma vez na janela do Lumina antes.
+- Texto, Audio e Video sairam das abas e ficam no menu Ferramentas.
+- IMPORTANTE: rode uma vez o PowerPoint-Por-Cima.exe DESTA pasta
+  (ele troca sozinho o antigo).
+
+CIAs COM ANIMACAO (desde a v85.3)
+
+1. Abra o Lumina. Na barra de cima, ao lado do FUNDO, clique no botao roxo "CIAs".
+2. O Lumina procura sozinho os arquivos do PowerPoint na Area de Trabalho,
+   Downloads e Documentos. No arquivo das CIAs, clique em "Trazer".
+   (Ou arraste o .pptx para a janela que abriu.) So precisa fazer isso uma vez;
+   o arquivo fica guardado no Lumina. Se chegar um slide novo, traga do mesmo jeito.
+3. Pronto: na lista de louvores das CIAs aparece o 🎬 nos que tem animacao.
+   Ao projetar (botao ▶, Enter ou duplo clique na Lista de Louvor) o PowerPoint
+   abre direto no louvor, com as figurinhas se mexendo, por cima do telao.
+   Esc no PowerPoint encerra e o fundo ICM Bambe volta sozinho.
+4. Tambem da para digitar o nome do louvor na janela "CIAs" e clicar em
+   "▶ Com animacao".
+Precisa do Microsoft PowerPoint instalado e do ajudante PowerPoint-Por-Cima.exe
+ligado (ele liga sozinho com o Windows; esta versao substitui a antiga sozinha).
+Para mostrar so a letra, desmarque a opcao na janela "CIAs".
+
+BOTAO FUNDO (novo na v83)
+
+Na barra de cima, ao lado do botao parar, tem o botao FUNDO.
+- Verde "FUNDO": o fundo ICM Bambe esta na 2a tela.
+- Clique nele: fica vermelho "SEM FUNDO" e a 2a tela fica livre para o PowerPoint.
+- Clique de novo: o fundo volta.
+Se projetar uma letra (Enter ou duplo clique) com o fundo desligado, o fundo volta sozinho.
+
+POWERPOINT POR CIMA DO TELAO (fundo ICM Bambe)
+
+1. Abra o Lumina normalmente.
+2. Clique duas vezes em PowerPoint-Por-Cima.exe (aparece 'Ajudante ligado!').
+   Se o Windows mostrar "O Windows protegeu o computador", clique em
+   "Mais informacoes" e depois em "Executar assim mesmo".
+   Ele fica ligado escondido e liga sozinho toda vez que o Windows iniciar.
+3. No PowerPoint, de F5. O telao do Lumina sai da frente.
+   Ao terminar a apresentacao (Esc), o fundo ICM Bambe volta sozinho.
+
+Para desligar de vez: abra o Prompt de Comando nesta pasta e digite
+   PowerPoint-Por-Cima.exe /desligar
+
+SE NAO FUNCIONAR:
+Clique duas vezes em Diagnostico-PowerPoint.exe, coloque o PowerPoint em F5
+em ate 15 segundos e espere. Vai abrir o arquivo
+Diagnostico-Lumina-PowerPoint.txt (fica nesta pasta e na Area de Trabalho).
+Mande esse arquivo (ou foto dele) para o suporte.

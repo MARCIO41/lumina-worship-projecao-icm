@@ -1,0 +1,6 @@
+{
+  "version": "1.3.1",
+  "releaseDate": "2026-12-21",
+  "channel": "stable",
+  "notes": "v85: slides das CIAs com letras em Arial Black e já incluídos no pacote (pasta Slides-CIAs), aparecem sozinhos sem precisar Trazer. v84: botão \"CIAs 🎬\": traz o PowerPoint das CIAs com animação para dentro do Lumina (acha sozinho no computador) e, ao projetar um louvor das CIAs, abre o slide com animação no PowerPoint. v83: botão FUNDO ao lado do ■ liga e desliga o fundo ICM Bambé na 2ª tela (desligado, a tela fica livre para o PowerPoint). v82: () e [] e FINAL: em amarelo; PowerPoint cobre o tema no telão; clique simples só mostra a letra (Enter ou duplo clique projeta); prévia mostra o próximo slide; Bíblia sai do deck ao voltar ao painel; Temas Rápidos no menu Tema; letra diminui sozinha quando não cabe."
+}

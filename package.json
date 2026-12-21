@@ -1,0 +1,11 @@
+{
+  "name": "lumina-worship",
+  "version": "1.0.0",
+  "description": "Sistema de projeção e apresentação para igrejas inspirado no Holyrics",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/parsers.test.js test/pptx-parser.test.js test/server.test.js"
+  }
+}
