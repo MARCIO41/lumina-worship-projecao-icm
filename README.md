@@ -1,5 +1,32 @@
-# Projeção ICM Bambé — Lumina Worship
-**Lumina Worship v85.6** — projection, worship, igreja, maranata, lumina
+# Projeção ICM Bambé — 86.0.9 Oficial
+
+Sistema de projeção para cultos com layout compacto e divisórias ajustáveis.
+Esta é a versão oficial distribuída para Windows (23/12/2026).
+
+## Como executar
+
+1. Baixe o [pacote oficial completo](releases/Projecao-ICM-Bambe-v86.0.9-Completo.tar.xz).
+2. Extraia todos os arquivos do pacote para a mesma pasta (7-Zip ou `tar -xf Projecao-ICM-Bambe-v86.0.9-Completo.tar.xz` no Windows).
+3. Abra `Iniciar-Lumina-App.vbs`. O inicializador abre o programa e o agente do PowerPoint.
+4. Para atualizar uma instalação existente das versões 86.0.6 a 86.0.8, use o executável de atualização na pasta `releases/` dentro do pacote completo.
+
+O Windows deve ter Microsoft PowerPoint instalado para apresentações animadas. Os arquivos PPTX originais das CIAs não estavam no pacote disponível e devem ser importados separadamente.
+Não estão incluídos dados locais do operador, listas de cultos ou alterações particulares de cada computador.
+
+## Versão oficial
+
+- 792 louvores tradicionais, 754 de 2027, 230 das CIAs e 593 avulsos incorporados.
+- Realces, BIS, títulos centralizados e amarelo do editor padronizado.
+- Contador de slides configurável e seleção de monitores para igreja e púlpito.
+- Agente PowerPoint com inicialização automática.
+- O arquivo principal é `lumina_worship.html`; a pasta `public/` contém recursos do telão, Bíblia, palco, remoto e demais módulos.
+- Os executáveis Windows originais estão incluídos. Seus fontes nativos não estão disponíveis neste pacote recuperado; o código HTML, JS, CSS e servidor distribuídos estão aqui.
+- A execução física com múltiplos monitores e o PowerPoint ainda requer confirmação no Windows.
+- Arquivos anteriores do repositório permanecem por compatibilidade. A versão atual é identificada em `version.json`.
+
+## Histórico anterior
+
+# Projeção ICM Bambé (Lumina Worship) v83
 
 Sistema de projeção para cultos: louvores, Bíblia offline (ARA, ARC, NVI, NTLH), telão, retorno de palco, controle remoto pelo celular, câmeras, PowerPoint e mesa de som.
 
