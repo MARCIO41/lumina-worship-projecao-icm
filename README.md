@@ -92,3 +92,26 @@ O script aplica as mudanças de `public/` sobre o `lumina_worship.html` original
 - Louvores das CIAs com slide animado ganham 🎬; ao projetar, abre o PowerPoint em vez da letra (pode desligar na janela CIAs).
 - Ajudante novo substitui sozinho o antigo que estiver rodando.
 
+## Manual rápido - projeção e integração VBOX Link 1.0.3
+
+1. No Windows, faça backup das listas, mídias e configurações. Instale o pacote oficial 86.0.9 seguindo as instruções acima e aplique o plugin VBOX Link integrado 1.0.3, quando necessário.
+2. Conecte a tela do telão; pressione Win + P e escolha **Estender**. Abra a Projeção ICM e selecione o monitor correto.
+3. Prepare os louvores na fila. Confira a prévia e projete a letra selecionada no telão. Teste avançar, voltar e limpar a projeção antes do culto.
+4. Para enviar o telão a outro computador, abra **Ferramentas > VBOX Link - Enviar telão pela rede**. Selecione o monitor, interface de rede e qualidade HD ou Full HD. Inicie.
+5. No VBOX Studio, use **Rede / ICM** para localizar o VBOX Link. Se não aparecer, use a URL SRT manual e confira a rede privada. O Link transmite somente vídeo; configure o áudio separadamente no VBOX.
+6. Faça ensaio de imagem e áudio antes da transmissão. O FFmpeg precisa ter suporte a SRT e à captura de monitor.
+
+
+## Projetos integrados da ICM Bambé
+
+| Aplicativo | Função | Versão |
+|---|---|---|
+| [Projeção ICM Bambé](https://github.com/MARCIO41/lumina-worship-projecao-icm) | Letras, Bíblia, apresentações e telão | 86.0.9 + VBOX Link 1.0.3 |
+| [VBOX Studio](https://github.com/MARCIO41/vbox-studio) | Mesa de corte, câmeras, overlays, gravação e transmissão | 1.0.5 |
+| [PonteCam](https://github.com/MARCIO41/pontecam) | Celular como câmera por rede local, com receptor Windows | Android 3.6 / PC 3.5 |
+
+## Como colaborar
+
+Sugestões, relatos de falhas e propostas de melhoria são bem-vindos. Abra uma Issue com a versão utilizada, passos para reproduzir, resultado esperado e observado. Não inclua chaves de transmissão, senhas, endereços privados ou dados pessoais nos relatos.
+
+Se tiver acesso ao código, contribuições podem ser propostas em uma branch separada e revisadas por pull request. A colaboração é voluntária; respeite os direitos dos conteúdos e das mídias utilizadas.
